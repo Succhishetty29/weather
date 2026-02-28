@@ -1,0 +1,643 @@
+/* ========================================
+   WEATHER PREDICTION WEB APP - COMPLETE UNIFIED CSS
+   Covers: index.jsp, history.jsp, prediction.jsp, weatherPrediction.jsp, login.jsp, register.jsp
+   ======================================== */
+
+/* === GLOBAL STYLES === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* === CONTAINER STYLES === */
+.container, .auth-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    animation: slideIn 0.5s ease-out;
+}
+
+.auth-container {
+    max-width: 500px;  /* Smaller for auth pages */
+    margin: 100px auto;
+}
+
+/* === ANIMATIONS === */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* === HEADINGS === */
+h1, .auth-title {
+    color: #667eea;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: 700;
+}
+
+.auth-title {
+    font-size: 2.2em;
+}
+
+.subtitle, .auth-subtitle {
+    color: #666;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* === ICONS === */
+.weather-icon, .city-icon, .history-icon, .auth-icon {
+    text-align: center;
+    font-size: 4em;
+    margin: 20px 0;
+}
+
+.weather-icon {
+    font-size: 80px;
+    animation: bounce 2s infinite;
+}
+
+.forecast-icon {
+    font-size: 4em;
+    margin: 10px 0;
+}
+
+.empty-icon, .error-icon {
+    font-size: 5em;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.auth-icon {
+    color: #667eea;
+    animation: bounce 2s infinite;
+}
+
+/* === FORM ELEMENTS === */
+.search-box {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.search-box input, .auth-input {
+    width: 100%;
+    padding: 18px 25px;
+    border: 2px solid #e0e0e0;
+    border-radius: 50px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.search-box input {
+    background: transparent;
+}
+
+.auth-input {
+    background: #f9f9f9;
+}
+
+.search-box input:focus, .auth-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.auth-input:focus {
+    background: white;
+}
+
+.search-box input::placeholder, .auth-input::placeholder {
+    color: #999;
+}
+
+.search-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #667eea;
+    font-size: 20px;
+}
+
+.auth-input-group {
+    margin-bottom: 20px;
+}
+
+.auth-label {
+    display: block;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* === BUTTON STYLES === */
+.btn, .submit-btn, .btn-back, .btn-primary, .btn-secondary, .history-link, .search-btn, .back-btn, .auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary, .submit-btn, .btn-back, .search-btn, .back-btn, .auth-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.history-link {
+    color: #667eea;
+    border: 2px solid #667eea;
+    background: transparent;
+}
+
+.history-link:hover {
+    background: #667eea;
+    color: white;
+}
+
+.btn:hover, .submit-btn:hover, .btn-back:hover, .search-btn:hover, .back-btn:hover, .auth-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.btn:active, .auth-btn:active {
+    transform: translateY(-1px);
+}
+
+.submit-btn, .auth-btn {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+/* === DIVIDER === */
+.divider, .auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 30px 0;
+    color: #999;
+}
+
+.divider::before, .divider::after, .auth-divider::before, .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+.divider span, .auth-divider span {
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+/* === FORECAST GRID === */
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.forecast-card, .forecast-item {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    animation: fadeIn 0.6s ease-out;
+    border: 2px solid transparent;
+}
+
+.forecast-card:hover, .forecast-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border-color: #667eea;
+}
+
+.forecast-date, .date {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.forecast-temp, .temperature {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #333;
+    margin: 15px 0;
+}
+
+.temp-unit {
+    font-size: 24px;
+    color: #999;
+}
+
+.forecast-description, .description {
+    color: #666;
+    font-size: 1em;
+    text-transform: capitalize;
+    margin-top: 10px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+/* === HISTORY STYLES === */
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0;
+}
+
+.history-item {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #667eea;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.history-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: #e8f4f8;
+}
+
+.history-content {
+    flex: 1;
+}
+
+.history-text {
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* === STATS & FEATURES === */
+.stats, .stats-container {
+    text-align: center;
+    color: #666;
+    margin: 20px 0;
+    font-size: 0.9em;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.feature {
+    text-align: center;
+}
+
+.feature-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.feature-text {
+    font-size: 12px;
+    color: #666;
+}
+
+/* === WEATHER SUMMARY === */
+.weather-summary, .header {
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+}
+
+.page-title, .city-name {
+    font-size: 36px;
+    color: #667eea;
+    margin: 10px 0;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* === ERROR & EMPTY STATES === */
+.error-state, .empty-state, .error-container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.error-text, .empty-text, .empty-title, .error-title {
+    color: #666;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.error-title {
+    font-size: 28px;
+    color: #e74c3c;
+    font-weight: 700;
+}
+
+.empty-title {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.empty-message, .error-message {
+    color: #999;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.error-tips, .filter-info {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 15px 20px;
+    text-align: left;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.filter-info {
+    background: #e3f2fd;
+    border-left-color: #2196f3;
+    color: #1565c0;
+}
+
+.error-tips h3 {
+    color: #856404;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.error-tips ul {
+    color: #856404;
+    margin-left: 20px;
+}
+
+.error-tips li {
+    margin: 8px 0;
+}
+
+/* === AUTH MESSAGES & LINKS === */
+.auth-message {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.auth-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.auth-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-link {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.auth-link:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* === FOOTER === */
+.footer {
+    margin-top: 30px;
+    color: #999;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 768px) {
+    .container, .auth-container {
+        padding: 30px 20px;
+        margin: 20px auto;
+    }
+
+    .auth-container {
+        margin: 50px auto;
+    }
+
+    h1, .page-title, .city-name, .auth-title {
+        font-size: 28px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast-temp, .temperature {
+        font-size: 36px;
+    }
+
+    .btn-container {
+        flex-direction: column;
+    }
+
+    .history-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .weather-icon {
+        font-size: 60px;
+    }
+
+    .auth-input {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+
+    .auth-btn {
+        padding: 12px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container, .auth-container {
+        padding: 25px 15px;
+    }
+
+    .auth-container {
+        margin: 20px auto;
+    }
+
+    h1, .auth-title {
+        font-size: 24px;
+    }
+
+    .btn, .submit-btn, .auth-btn {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+
+    .subtitle, .auth-subtitle {
+        font-size: 14px;
+    }
+}
+/* Add to existing CSS */
+.login-icon, .register-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+input[type="text"], input[type="email"], input[type="password"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+.success {
+    color: green;
+    font-weight: bold;
+}
